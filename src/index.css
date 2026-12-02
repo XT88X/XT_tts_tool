@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- 设计令牌（插件面板也可直接使用这些变量保持风格统一） ---------- */
+:root {
+  --xh-bg: #040b16;
+  --xh-card: rgba(11, 42, 74, 0.45);
+  --xh-border: rgba(94, 234, 212, 0.16);
+  --xh-text: #e6f7f7;
+  --xh-muted: #8fa9c7;
+  --xh-accent: #2dd4bf;
+  --xh-accent-2: #19b5b0;
+  --xh-danger: #fb7185;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--xh-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-navy-950 text-ice antialiased;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45, 212, 191, 0.35) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, 0.3); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 科技感网格底纹（固定尺寸、随页面滚动，移动端不掉帧） */
+.xh-grid-bg {
+  background-color: var(--xh-bg);
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
+}
+
+@layer components {
+  /* 卡片：半透明玻璃 + 青绿描边 */
+  .xh-card {
+    background: var(--xh-card);
+    border: 1px solid var(--xh-border);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .xh-label {
+    @apply text-[11px] font-semibold tracking-[0.18em] text-teal-300/80;
+  }
+
+  /* 输入框：手机端用 16px 字号，避免 iOS Safari 聚焦时自动放大页面 */
+  .xh-input {
+    @apply w-full rounded-xl bg-navy-900/70 border border-white/10 text-ice placeholder:text-slate-500 outline-none transition focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20;
+  }
+  .xh-select {
+    @apply xh-input appearance-none pr-9 pl-3 bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+  }
+
+  /* 按钮：最小 44px 触控高度 */
+  .xh-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition select-none disabled:opacity-40 disabled:cursor-not-allowed;
+    min-height: 44px;
+  }
+  .xh-btn-primary {
+    @apply xh-btn bg-gradient-to-r from-teal-500 to-teal-400 text-navy-950;
+    box-shadow: 0 0 22px rgba(45, 212, 191, 0.35);
+  }
+  .xh-btn-primary:not(:disabled):hover { box-shadow: 0 0 30px rgba(45, 212, 191, 0.55); }
+  .xh-btn-primary:not(:disabled):active { transform: scale(0.98); }
+  .xh-btn-ghost {
+    @apply xh-btn bg-white/5 border border-white/10 text-ice;
+  }
+  .xh-btn-ghost:not(:disabled):hover { @apply bg-white/10 border-teal-400/40; }
+  .xh-btn-danger-ghost {
+    @apply xh-btn bg-transparent border border-rose-400/30 text-rose-300;
+  }
+  .xh-btn-danger-ghost:not(:disabled):hover { @apply bg-rose-400/10 border-rose-400/60; }
+
+  .xh-chip {
+    @apply rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300 transition whitespace-nowrap;
+    min-height: 34px;
+  }
+  .xh-chip:hover { @apply border-teal-400/50 text-ice; }
+
+  /* Tab：语音合成 + 各插件面板 */
+  .xh-tab {
+    @apply rounded-full px-4 py-2 text-sm font-medium text-slate-300 whitespace-nowrap transition inline-flex items-center gap-1.5;
+    min-height: 40px;
+  }
+  .xh-tab-active {
+    @apply bg-teal-500/15 text-teal-300 border border-teal-400/40;
+  }
+  .xh-tab:not(.xh-tab-active):hover { @apply text-ice bg-white/5; }
+
+  .xh-badge {
+    @apply inline-flex items-center rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[11px] font-mono text-slate-300;
+  }
+}
+
+/* ---------- 滑块 ---------- */
+.xh-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px; /* 触控区加高 */
+  background: transparent;
+  cursor: pointer;
+}
+.xh-range:focus { outline: none; }
+.xh-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #19b5b0 0%, #2dd4bf var(--pct, 50%), rgba(255, 255, 255, 0.1) var(--pct, 50%));
+}
+.xh-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #e6f7f7;
+  border: 3px solid #19b5b0;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.75);
+}
+.xh-range::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
+.xh-range::-moz-range-progress { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #19b5b0, #2dd4bf); }
+.xh-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e6f7f7;
+  border: 3px solid #19b5b0;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.75);
+}
+
+/* 播放中的均衡器动效 */
+.xh-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.xh-eq span {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #2dd4bf;
+  transform-origin: bottom;
+  animation: eq 1s ease-in-out infinite;
+}
+.xh-eq span:nth-child(2) { animation-delay: 0.15s; }
+.xh-eq span:nth-child(3) { animation-delay: 0.3s; }
+.xh-eq span:nth-child(4) { animation-delay: 0.45s; }
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+/* 隐藏横向滚动条（标签栏 / 示例芯片行） */
+.xh-no-scrollbar { scrollbar-width: none; }
+.xh-no-scrollbar::-webkit-scrollbar { display: none; }

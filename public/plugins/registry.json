@@ -1,0 +1,7 @@
+{
+  "$comment": "外部插件注册表。把插件文件夹放进 public/plugins/，在 plugins 里加一行，刷新页面即生效：不用改框架代码，不用重新 build。enabled 设为 false 可临时停用。",
+  "plugins": [
+    { "id": "text-cleaner", "entry": "/plugins/text-cleaner/index.js", "enabled": true },
+    { "id": "voice-cantonese", "entry": "/plugins/voice-cantonese/index.js", "enabled": true }
+  ]
+}

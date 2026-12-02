@@ -1,0 +1,80 @@
+{
+  "harnessVersion": "0.1.0",
+
+  "limits": {
+    "maxWaterfallDepth": 5,
+    "handlerTimeoutMs": 8000
+  },
+
+  "frontendSandbox": "worker",
+
+  "defaultChannel": "org.example.channel-edge-tts",
+
+  "plugins": [
+    {
+      "name": "org.example.channel-edge-tts",
+      "inject": [],
+      "enabled": true,
+      "type": "channel"
+    },
+    {
+      "name": "org.example.channel-mock",
+      "inject": [],
+      "enabled": true,
+      "type": "channel"
+    },
+    {
+      "name": "org.example.voice-cantonese",
+      "inject": ["org.example.channel-edge-tts"],
+      "enabled": true,
+      "type": "voice-pack"
+    },
+    {
+      "name": "org.example.voice-dongbei",
+      "inject": ["org.example.channel-edge-tts"],
+      "enabled": true,
+      "type": "voice-pack"
+    },
+    {
+      "name": "org.example.fx-eq",
+      "inject": [],
+      "enabled": true,
+      "type": "fx"
+    },
+    {
+      "name": "org.example.fx-normalize",
+      "inject": [],
+      "enabled": false,
+      "type": "fx"
+    },
+    {
+      "name": "org.example.fallback-webspeech",
+      "inject": [],
+      "enabled": true,
+      "type": "fallback"
+    }
+  ],
+
+  "__comment__": [
+    "警惕点 1 · 粒度约束：",
+    "  - 所有插件 type 只能是 channel/voice-pack/fx/storage/fallback/misc 之一",
+    "  - 禁止注册更细的粒度（如 'channel-edge-tts.speed'）",
+    "  - 基础参数（pitch/rate/volume）属于 ctx.tts 核心约定，走 opts 传递",
+    "",
+    "警惕点 2 · 事件链开销：",
+    "  - maxWaterfallDepth=5 — 每条 waterfall 链最多 5 个 listener，超出跳过并告警",
+    "  - handlerTimeoutMs=8000 — 单个 handler 最长 8 秒，超时视为故障短路",
+    "",
+    "警惕点 3 · 前端插件安全：",
+    "  - frontendSandbox=worker — 所有前端插件在独立 Worker 中运行",
+    "  - 可切换为 iframe（性能更差但 DOM 隔离更严）",
+    "  - direct 模式仅开发使用，生产禁止",
+    "",
+    "依赖解析：",
+    "  - inject 声明的插件必须先于本插件 mount（PluginLoader 拓扑排序保证）",
+    "  - 循环依赖会被 Kahn 算法检测并抛错",
+    "",
+    "enabled 字段：",
+    "  - false 的插件完全跳过（可运行时通过 harness.reload 动态开启）"
+  ]
+}

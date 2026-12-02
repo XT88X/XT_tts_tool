@@ -6,9 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#040b16" />
     <meta name="description" content="小汇语音工具：在线文本转语音，支持普通话、粤语、东北话、陕西话、台湾腔，插件化架构，开放共创。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="小汇语音工具" />
+    <meta property="og:description" content="在线文本转语音：普通话、粤语、东北话、陕西话、台湾腔，男/女声与音调可调。" />
+    <meta property="og:image" content="https://37n3vp6rcga2fwnnito.traesite.cn/logo.png" />
+    <meta property="og:url" content="https://37n3vp6rcga2fwnnito.traesite.cn/" />
     <title>小汇语音工具</title>
   </head>
   <body>
+    <!-- 微信分享缩略图：微信默认抓取页面中第一张不小于 300×300 的图片，这里放在最前且移出可视区 -->
+    <img src="/logo.png" alt="小汇语音工具" width="300" height="300" aria-hidden="true"
+      style="position:fixed;left:-9999px;top:0;width:300px;height:300px;opacity:0.01;pointer-events:none" />
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

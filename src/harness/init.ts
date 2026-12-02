@@ -9,7 +9,7 @@ import fallbackWS from './plugins/fallback-webspeech';
 import type { HarnessConfig, HostApi, PluginInfo, Service } from './core/types';
 
 /** 应用版本，需与 package.json / VERSION 一致 */
-export const APP_VERSION = '1.1.7';
+export const APP_VERSION = '1.1.8';
 /** 外部插件注册表（放在 public/，改完刷新页面即生效，无需重新 build） */
 export const PLUGIN_REGISTRY_URL = '/plugins/registry.json';
 /** 对外的插件开发手册（可下载）；磁盘文件名用 ASCII，下载时用中文名 */
